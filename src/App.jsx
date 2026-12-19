@@ -2,6 +2,7 @@ import { useState } from "react";
 import Header from "./components/Header";
 import Navigation from "./components/Navigation";
 import SummaryCard from "./components/SummaryCard";
+import UserList from "./components/UserList";
 import "./App.css";
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
   function handleClick() {
   setCompletedTasks(completedTasks + 1);
 }
+
 
   return (
     <div className="dashboard">
@@ -28,7 +30,8 @@ function App() {
             <SummaryCard title="Completed Tasks" value={completedTasks} />          </div>
 
           <button onClick={handleClick}> Click Me</button>
-
+          <UserList />
+          
         </div>
       </div>
     </div>
