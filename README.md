@@ -50,5 +50,9 @@ npm run dev
 ## Internship Progress
 - Day 1: React Foundations and Dashboard UI – Completed
 
+## Day 1 – Dashboard Preview
+
+![WorkSphere Dashboard](./Screenshots/day-1-dashboard.png)
+
 ## Developer
 Sakshi Gomkale
