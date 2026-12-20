@@ -1,11 +1,22 @@
 
 import { useState, useEffect } from "react";
+import type { ChangeEvent } from "react";
+
+interface Employee {
+  id: number;
+  name: string;
+  email: string;
+  company: {
+    name: string;
+  };
+  website: string;
+}
 
 function UserList() {
-  const [search, setSearch] = useState("");
-  const [employees, setEmployees] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [search, setSearch] = useState<string>("");
+  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string>("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -21,10 +32,10 @@ function UserList() {
           throw new Error("Failed to fetch employees");
         }
 
-        const data = await response.json();
+        const data: Employee[] = await response.json();
         setEmployees(data);
-      } catch (error) {
-        if (error.name !== "AbortError") {
+      } catch (error: unknown) {
+        if (error instanceof Error && error.name !== "AbortError") {
           setError(error.message);
         }
       } finally {
@@ -55,6 +66,10 @@ function UserList() {
     return <p>{error}</p>;
   }
 
+  function handleSearch(event: ChangeEvent<HTMLInputElement>) {
+    setSearch(event.target.value);
+  }
+
   return (
     <div className="employee-section">
       <h2 className="employee-heading">Employee List</h2>
@@ -64,12 +79,12 @@ function UserList() {
         type="text"
         placeholder="Search employee..."
         value={search}
-        onChange={(e) => setSearch(e.target.value)}
+        onChange={handleSearch}
       />
 
-<p className="employee-count">
-  Total Employees Found: {filteredEmployees.length}
-</p>
+      <p className="employee-count">
+        Total Employees Found: {filteredEmployees.length}
+      </p>
 
       {filteredEmployees.length > 0 ? (
         <div className="table-container">
