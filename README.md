@@ -1,3 +1,4 @@
+
 # WorkSphere – Employee & Task Management Dashboard
 
 ## Project Description
@@ -15,6 +16,8 @@ The dashboard provides an overview of employee and task information through reus
 - HTML
 - CSS
 - Vite
+- Vitest
+- React Testing Library
 
 ## Features
 
@@ -24,13 +27,19 @@ The dashboard provides an overview of employee and task information through reus
 - Total tasks summary card
 - Completed tasks counter
 - Dynamic counter using React useState
-- Interactive button using onClick event
+- Interactive reusable button
+- Reusable input components
+- Reusable employee table
 - Employee data fetched using REST API
 - Search employees by name and email
 - Employee information displayed in a table
 - Loading and error handling
 - Empty search result handling
 - Type-safe React components
+- Accessible form labels
+- Component testing
+- Form validation testing
+- Employee list filtering testing
 
 ## React Concepts Practiced
 
@@ -47,6 +56,7 @@ The dashboard provides an overview of employee and task information through reus
 - Async/Await
 - API Integration
 - AbortController
+- Reusable Components
 
 ## TypeScript Concepts Practiced
 
@@ -60,6 +70,17 @@ The dashboard provides an overview of employee and task information through reus
 - React Props Typing
 - Event Typing
 - API Response Typing
+
+## Testing Concepts Practiced
+
+- Vitest Configuration
+- React Testing Library
+- Component Testing
+- Button Click Testing
+- Form Validation Testing
+- List Filtering Testing
+- Mock API Responses
+- Test Assertions
 
 ## How to Run the Project
 
@@ -77,13 +98,24 @@ npm install
 npm run dev
 ```
 
-5. Open the local URL shown in the terminal.
+5. Run tests:
+
+```bash
+npm run test -- --run
+```
+
+6. Build the project:
+
+```bash
+npm run build
+```
 
 ## Internship Progress
 
 - Day 1: React Foundations and Dashboard UI – Completed
 - Day 2: React Forms, API Integration and Employee Management – Completed
 - Day 3: TypeScript Essentials – Completed
+- Day 4: Reusable UI and Front-end Testing – Completed
 
 ---
 
@@ -156,13 +188,48 @@ npm run dev
 - API Response Typing
 
 ### Day 3 Screenshot
-### Day 3 Screenshot
-
-### Day 3 Screenshot
 
 ![WorkSphere Day 3 Dashboard](./Screenshots/Day3_Final_Output.png)
 
 [View Day 3 Dashboard](./Screenshots/Day3_Final_Output.png)
+
+---
+
+## Day 4 – Reusable UI and Front-end Testing
+
+### Features
+
+- Created reusable Button component
+- Created reusable Input component
+- Created reusable Employee Table component
+- Improved accessibility using labels and htmlFor
+- Added keyboard accessibility
+- Configured Vitest
+- Created component tests
+- Tested button click functionality
+- Tested form validation
+- Tested employee list filtering
+- Mocked API responses during testing
+
+### Testing Results
+
+| Component | Tests Passed |
+|---|---:|
+| Button | 2 |
+| EmployeeForm | 2 |
+| UserList | 3 |
+| **Total** | **7** |
+
+All 7 tests passed successfully.
+
+Production build completed successfully.
+
+### Day 4 Screenshot
+
+![WorkSphere Day 4 Dashboard](./Screenshots/Day4_Final_Output.png)
+
+[View Day 4 Dashboard](./Screenshots/Day4_Final_Output.png)
+
 ---
 
 ## Developer

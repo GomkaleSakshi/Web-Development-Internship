@@ -4,6 +4,9 @@ import Header from "./components/Header";
 import Navigation from "./components/Navigation";
 import SummaryCard from "./components/SummaryCard";
 import UserList from "./components/UserList";
+import Button from "./components/Button";
+import Input from "./components/Input";
+import EmployeeTable from "./components/EmployeeTable";
 import "./App.css";
 
 interface Employee {
@@ -29,9 +32,19 @@ function App() {
   const employeeStatus: "active" | "inactive" | "on-leave" = "active";
   const employeeRole: EmployeeRole = "Developer";
 
+const employees = [
+  { id: 101, name: "Rahul", department: "IT" },
+  { id: 102, name: "Priya", department: "HR" },
+  { id: 103, name: "Amit", department: "Finance" }
+];
+
   function handleClick() {
     setCompletedTasks(completedTasks + 1);
   }
+
+  function handleAddEmployee() {
+  alert("Employee Added Successfully!");
+}
 
   return (
     <div className="dashboard">
@@ -82,11 +95,26 @@ function App() {
               </div>
             </div>
 
-            <button onClick={handleClick}>
-              Completed Tasks: {completedTasks}
-            </button>
-          </div>
+          <Button
+            title="Add Employee"
+            onClick={handleAddEmployee}
+           />
 
+          <Input
+            id="employee-name"
+             label="Employee Name"
+             placeholder="Enter employee name"
+            />
+
+          <Input
+           id="employee-email"
+           label="Employee Email"
+           placeholder="Enter employee email"
+           />
+
+             <EmployeeTable employees={employees} />
+           
+          </div>
           <UserList />
         </div>
       </div>
