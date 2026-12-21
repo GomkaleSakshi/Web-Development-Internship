@@ -16,11 +16,17 @@ interface Employee {
   isActive: boolean;
 }
 
+interface EmployeeTableData {
+  id: number;
+  name: string;
+  department: string;
+}
+
 type EmployeeRole = "Developer" | "Designer" | "Manager";
 
 function App() {
   const [completedTasks, setCompletedTasks] = useState(85);
-
+  
   const employee: Employee = {
     id: 1,
     name: "Rahul",
@@ -32,15 +38,11 @@ function App() {
   const employeeStatus: "active" | "inactive" | "on-leave" = "active";
   const employeeRole: EmployeeRole = "Developer";
 
-const employees = [
+const employees: EmployeeTableData[] = [
   { id: 101, name: "Rahul", department: "IT" },
   { id: 102, name: "Priya", department: "HR" },
   { id: 103, name: "Amit", department: "Finance" }
 ];
-
-  function handleClick() {
-    setCompletedTasks(completedTasks + 1);
-  }
 
   function handleAddEmployee() {
   alert("Employee Added Successfully!");

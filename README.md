@@ -116,6 +116,7 @@ npm run build
 - Day 2: React Forms, API Integration and Employee Management – Completed
 - Day 3: TypeScript Essentials – Completed
 - Day 4: Reusable UI and Front-end Testing – Completed
+- Day 5: Front-end Checkpoint – Completed
 
 ---
 
@@ -231,6 +232,20 @@ Production build completed successfully.
 [View Day 4 Dashboard](./Screenshots/Day4_Final_Output.png)
 
 ---
+
+
+## Day 5 – Front-end Checkpoint
+
+- Reviewed project folder structure and naming conventions.
+- Improved API loading and error states.
+- Reviewed responsive layout for mobile and tablet.
+- Improved accessibility.
+- Removed unused code.
+- Executed all 7 tests successfully.
+- Verified production build successfully.
+
+**Status:** Completed
+
 
 ## Developer
 

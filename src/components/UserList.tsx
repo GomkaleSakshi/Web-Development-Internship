@@ -34,7 +34,9 @@ function UserList() {
 
         const data: Employee[] = await response.json();
         setEmployees(data);
-      } catch (error: unknown) {
+      } 
+      catch (error: unknown)
+       {
         if (error instanceof Error && error.name !== "AbortError") {
           setError(error.message);
         }
@@ -59,12 +61,20 @@ function UserList() {
   );
 
   if (loading) {
-    return <p>Loading employees...</p>;
-  }
+  return (
+    <p role="status" aria-live="polite">
+      Loading employees...
+    </p>
+  );
+}
 
-  if (error) {
-    return <p>{error}</p>;
-  }
+ if (error) {
+  return (
+    <p className="error-message" role="alert">
+      {error}
+    </p>
+  );
+}
 
   function handleSearch(event: ChangeEvent<HTMLInputElement>) {
     setSearch(event.target.value);
